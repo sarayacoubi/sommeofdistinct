@@ -1,0 +1,55 @@
+ALGORITHM SommeDistinct
+
+VAR
+    t1, t2 : ARRAY OF INTEGER
+    i, j, somme : INTEGER
+    existe : BOOLEAN
+
+BEGIN
+
+    somme := 0
+
+    // Parcourir t1
+    i := 1
+    REPEAT
+        existe := FALSE
+        j := 1
+
+        REPEAT
+            IF t1[i] = t2[j] THEN
+                existe := TRUE
+            END_IF
+            j := j + 1
+        UNTIL j > t2.length
+
+        IF existe = FALSE THEN
+            somme := somme + t1[i]
+        END_IF
+
+        i := i + 1
+    UNTIL i > t1.length
+
+    // Parcourir t2
+    i := 1
+
+    REPEAT
+        existe := FALSE
+        j := 1
+
+        REPEAT
+            IF t2[i] = t1[j] THEN
+                existe := TRUE
+            END_IF
+            j := j + 1
+        UNTIL j > t1.length
+
+        IF existe = FALSE THEN
+            somme := somme + t2[i]
+        END_IF
+
+        i := i + 1
+    UNTIL i > t2.length
+
+    WRITE(somme)
+
+END
